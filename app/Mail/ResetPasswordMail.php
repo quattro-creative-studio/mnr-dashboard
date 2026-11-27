@@ -29,7 +29,6 @@ class ResetPasswordMail extends Mailable {
         return $this
             ->subject('Récupération du mot de passe pour «Mission Nichtrauchen»')
             ->from(config('mail.from.address'), config('mail.from.name'))
-            ->replyTo(config('mail.reply_to.address'))
             ->view('emails.password-reset')
             ->with([
                 'token' => $this->token,

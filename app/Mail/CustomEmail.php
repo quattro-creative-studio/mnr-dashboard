@@ -54,7 +54,6 @@ class CustomEmail extends Mailable {
         return $this
             ->subject($this->editableEmail->subject)
             ->from(config('mail.from.address'), config('mail.from.name'))
-            ->replyTo(config('mail.reply_to.address'))
             ->view('emails.custom')
             ->with([
                 'text' => PlaceHolder::replaceAll($this->editableEmail->text, $this->teacher, $this->schoolClass),

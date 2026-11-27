@@ -46,7 +46,6 @@ class TeacherUpdatedClassMail extends Mailable {
         return $this
             ->subject('Enseignant a changé une classe')
             ->from(config('mail.from.address'), config('mail.from.name'))
-            ->replyTo(config('mail.reply_to.address'))
             ->view('emails.teacher-updated-class')
             ->with([
                 'teacher' => $this->teacher,

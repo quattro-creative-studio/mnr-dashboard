@@ -70,10 +70,10 @@ return [
     | Global "Reply-To" Address
     |--------------------------------------------------------------------------
     |
-    | Replies are handled by a different mailbox than the sending address, so
-    | every Mailable sets Reply-To explicitly. This lives in config rather than
-    | being read from env() at send time: env() returns null once config:cache
-    | has run, and a null Reply-To fails silently.
+    | Laravel's MailManager applies this to every outgoing message. Mailables
+    | must not call ->replyTo() with it as well: Reply-To headers accumulate,
+    | so the address would appear twice. Leave MAIL_REPLY_TO empty to send no
+    | Reply-To at all.
     |
     */
 

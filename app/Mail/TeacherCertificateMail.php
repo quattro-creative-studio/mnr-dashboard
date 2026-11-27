@@ -44,7 +44,6 @@ class TeacherCertificateMail extends Mailable {
         return $this
             ->subject("Mission Nichtrauchen | Fin de l'édition " . (date('Y') - 1) . "-" . date('Y'))
             ->from(config('mail.from.address'), config('mail.from.name'))
-            ->replyTo(config('mail.reply_to.address'))
             ->view('emails.teacher-certificate')
             ->with([
                 'certificate' => $this->schoolClass->certificate,

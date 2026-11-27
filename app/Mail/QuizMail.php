@@ -61,7 +61,6 @@ class QuizMail extends Mailable
         return $this
             ->subject($subj)
             ->from(config('mail.from.address'), config('mail.from.name'))
-            ->replyTo(config('mail.reply_to.address'))
             ->view('emails.custom', compact('text'));
     }
 }

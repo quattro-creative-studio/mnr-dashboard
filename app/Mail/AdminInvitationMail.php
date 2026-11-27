@@ -39,7 +39,6 @@ class AdminInvitationMail extends Mailable implements ShouldQueue {
         return $this
             ->subject('Votre accès à l\'administration «Mission Nichtrauchen»')
             ->from(config('mail.from.address'), config('mail.from.name'))
-            ->replyTo(config('mail.reply_to.address'))
             ->view('emails.admin-invitation')
             ->with([
                 'token' => $this->token,
